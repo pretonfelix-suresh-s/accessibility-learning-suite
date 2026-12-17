@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WCAG 2.2 Explorer</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-body: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --principle-color: #e11d48;
+            --guideline-color: #7c3aed;
+            --success-color: #059669;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            background: var(--bg-body);
+            color: var(--text-main);
+        }
+
+        header {
+            max-width: 1800px; /* Increased width */
+            margin: 0 auto 30px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            letter-spacing: -0.025em;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* CONTROLS */
+        .controls {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            margin: 0 auto 40px;
+            max-width: 1800px; /* Increased width */
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .file-upload-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+        
+        input[type="file"] {
+            font-size: 100px;
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        input[type="text"], select {
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 14px;
+            transition: border 0.2s;
+            min-width: 300px;
+            background: #fff;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary);
+            outline: 2px solid #dbeafe;
+        }
+
+        button {
+            padding: 12px 20px;
+            cursor: pointer;
+            border: none;
+            background: var(--primary);
+            color: white;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        button:hover { background: var(--primary-hover); transform: translateY(-1px); }
+        button.secondary { background: #f1f5f9; color: var(--text-main); }
+        button.secondary:hover { background: #e2e8f0; }
+
+        /* TABLE */
+        .table-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            margin: 0 auto;
+            max-width: 1800px; /* Increased table width */
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            max-height: 75vh;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            min-width: 3200px; /* Force extra width for data breathing room */
+        }
+
+        thead th {
+            background: #f8fafc;
+            color: var(--text-muted);
+            padding: 16px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            text-align: left;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 2px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 20px 16px;
+            line-height: 1.6;
+            vertical-align: top;
+            font-size: 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        tr:hover td { background: #f1f5f9; }
+
+        /* CONTENT STYLES */
+        .principle { color: var(--principle-color); font-weight: 800; }
+        .guideline { color: var(--guideline-color); font-weight: 700; }
+        .success { color: var(--success-color); font-weight: 700; }
+
+        .open-link {
+            display: inline-block; /* Ensure proper spacing */
+            padding: 8px 14px;
+            background: #eff6ff;
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid #dbeafe;
+            white-space: nowrap; /* Keeps link text on one line */
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            white-space: nowrap; /* Keeps Level AA on one line */
+        }
+        .level-a { background: #fef3c7; color: #92400e; }
+        .level-aa { background: #dcfce7; color: #166534; }
+        .level-aaa { background: #dbeafe; color: #1e40af; }
+
+        .empty-state {
+            padding: 80px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+        }
+
+        /* Fixed Column Minimums for Clarity */
+        th:nth-child(5), td:nth-child(5), 
+        th:nth-child(6), td:nth-child(6), 
+        th:nth-child(9), td:nth-child(9), 
+        th:nth-child(10), td:nth-child(10) { 
+            min-width: 140px; 
+            text-align: center;
+        }
+        
+        th:nth-child(13), td:nth-child(13) { 
+            min-width: 120px; 
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>WCAG 2.2 Explorer</h1>
+    <p class="subtitle">Comprehensive accessibility audit interface. Upload your data to begin.</p>
+</header>
+
+<div class="controls">
+    <div class="input-group">
+        <div class="file-upload-wrapper">
+            <button type="button">📁 Upload Excel File</button>
+            <input type="file" id="excelFile" accept=".xlsx,.xls">
+        </div>
+        <input id="search" type="text" placeholder="🔍 Search descriptions or criteria...">
+        <select id="levelFilter">
+            <option value="">🎯 All Conformance Levels</option>
+            <option value="A">Level A</option>
+            <option value="AA">Level AA</option>
+            <option value="AAA">Level AAA</option>
+        </select>
+    </div>
+
+    <div class="input-group">
+        <button class="secondary" onclick="showPrinciples()">Principles</button>
+        <button class="secondary" onclick="showGuidelines()">Guidelines</button>
+        <button class="secondary" onclick="showSuccess()">Success Criteria</button>
+        <button onclick="showAll()">Reset Full View</button>
+    </div>
+</div>
+
+<div class="table-container">
+    <div class="table-wrapper">
+        <table id="wcagTable">
+            <thead>
+                <tr>
+                    <th>Principle</th>
+                    <th>Principle Description</th>
+                    <th>Guideline</th>
+                    <th>Guideline Description</th>
+                    <th>Understand Guideline</th>
+                    <th>Meet Guideline</th>
+                    <th>Success Criterion</th>
+                    <th>Success Criterion Description</th>
+                    <th>Understand SC</th>
+                    <th>Meet SC</th>
+                    <th>Notes</th>
+                    <th>Situations</th>
+                    <th>Level</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <tr>
+                    <td colspan="13" class="empty-state">No data available. Please upload a WCAG Excel file.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<script>
+    let originalData = [];
+
+    document.getElementById("excelFile").addEventListener("change", function(e) {
+        const file = e.target.files[0];
+        if(!file) return;
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            const data = new Uint8Array(event.target.result);
+            const workbook = XLSX.read(data, {type: 'array'});
+            const sheet = workbook.Sheets[workbook.SheetNames[0]];
+            originalData = XLSX.utils.sheet_to_json(sheet);
+            renderTable(originalData);
+        }
+        reader.readAsArrayBuffer(file);
+    });
+
+    function getValue(row, key) { return row[key] ? row[key] : ""; }
+
+    function getLevelClass(level) {
+        const l = (level || "").toString().toUpperCase();
+        if (l.includes("AAA")) return "level-aaa";
+        if (l.includes("AA")) return "level-aa";
+        return "level-a";
+    }
+
+    function renderTable(data) {
+        const tbody = document.getElementById("tableBody");
+        tbody.innerHTML = "";
+        
+        if (data.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="13" class="empty-state">No matching results found.</td></tr>`;
+            return;
+        }
+
+        data.forEach(row => {
+            const level = getValue(row,"Conformance Level");
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td class="principle">${getValue(row,"Principle")}</td>
+                <td>${getValue(row,"Principle Description")}</td>
+                <td class="guideline">${getValue(row,"Guideline")}</td>
+                <td>${getValue(row,"Guideline Description")}</td>
+                <td style="text-align:center">${row["Link to understand the Guideline"] ? `<a class="open-link" href="${row["Link to understand the Guideline"]}" target="_blank">Understand</a>` : ""}</td>
+                <td style="text-align:center">${row["Link to know how to meet this Guideline"] ? `<a class="open-link" href="${row["Link to know how to meet this Guideline"]}" target="_blank">How to Meet</a>` : ""}</td>
+                <td class="success">${getValue(row,"Success Criterion")}</td>
+                <td>${getValue(row,"Success Criterion Description")}</td>
+                <td style="text-align:center">${row["Link to understand the Success Criterion"] ? `<a class="open-link" href="${row["Link to understand the Success Criterion"]}" target="_blank">Understand</a>` : ""}</td>
+                <td style="text-align:center">${row["Link to know how to meet this Success Criterion"] ? `<a class="open-link" href="${row["Link to know how to meet this Success Criterion"]}" target="_blank">How to Meet</a>` : ""}</td>
+                <td>${getValue(row,"Success Criterion Note")}</td>
+                <td>${getValue(row,"Situations / Conditions")}</td>
+                <td style="text-align:center"><span class="level-badge ${getLevelClass(level)}">${level || "N/A"}</span></td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    function resetFilters() {
+        document.getElementById("search").value = "";
+        document.getElementById("levelFilter").value = "";
+    }
+
+    function showAll() { resetFilters(); renderTable(originalData); }
+
+    function showPrinciples() {
+        resetFilters();
+        const tbody = document.getElementById("tableBody");
+        tbody.innerHTML = "";
+        let seen = {};
+        originalData.forEach(r => {
+            const p = getValue(r, "Principle");
+            if (p && !seen[p]) {
+                seen[p] = true;
+                const tr = document.createElement("tr");
+                tr.innerHTML = `<td class="principle">${p}</td><td colspan="12">${getValue(r, "Principle Description")}</td>`;
+                tbody.appendChild(tr);
+            }
+        });
+    }
+
+    function showGuidelines() {
+        resetFilters();
+        const tbody = document.getElementById("tableBody");
+        tbody.innerHTML = "";
+        let seen = {};
+        originalData.forEach(r => {
+            const g = getValue(r, "Guideline");
+            if (g && !seen[g]) {
+                seen[g] = true;
+                const tr = document.createElement("tr");
+                tr.innerHTML = `<td></td><td></td><td class="guideline">${g}</td><td colspan="10">${getValue(r, "Guideline Description")}</td>`;
+                tbody.appendChild(tr);
+            }
+        });
+    }
+
+    function showSuccess() {
+        resetFilters();
+        const filtered = originalData.map(row => {
+            const r = {...row};
+            r["Principle"] = ""; r["Principle Description"] = ""; 
+            r["Guideline"] = ""; r["Guideline Description"] = "";
+            return r;
+        });
+        renderTable(filtered);
+    }
+
+    document.getElementById("search").addEventListener("keyup", function() {
+        const term = this.value.toLowerCase();
+        const filtered = originalData.filter(r => JSON.stringify(r).toLowerCase().includes(term));
+        renderTable(filtered);
+    });
+
+    document.getElementById("levelFilter").addEventListener("change", function() {
+        const selectedLevel = this.value.trim().toUpperCase();
+        if (selectedLevel === "") { renderTable(originalData); return; }
+        const filtered = originalData.filter(row => {
+            let excelLevel = (row["Conformance Level"] || "").toString().replace("Level", "").trim().toUpperCase();
+            return excelLevel === selectedLevel;
+        });
+        renderTable(filtered);
+    });
+</script>
+
+</body>
+</html>

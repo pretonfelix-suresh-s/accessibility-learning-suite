@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accessibility Learning & Assessment Suite</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 820px; margin: 48px auto; padding: 0 20px; background: #0f172a; color: #f8fafc; line-height: 1.6; }
+    h1 { color: #38bdf8; margin-bottom: 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 28px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 20px; }
+    .card h2 { margin-top: 0; font-size: 1.1rem; color: #e2e8f0; }
+    a.btn { display: inline-block; margin-top: 10px; padding: 8px 14px; background: #0284c7; color: #fff; text-decoration: none; border-radius: 6px; font-weight: 600; }
+    a.btn:hover, a.btn:focus { background: #0369a1; outline: 2px solid #7dd3fc; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Accessibility Learning &amp; Assessment Suite</h1>
+    <p>Interactive study tools built to simplify WCAG 2.2 AA/AAA criteria mastery and IAAP CPACC certification prep.</p>
+    <div class="grid">
+      <section class="card">
+        <h2>1. IAAP CPACC Practice App</h2>
+        <p>Focused practice environment with keyboard-accessible dark mode and exam readiness drills.</p>
+        <a class="btn" href="./cpacc-practice/index.html">Launch App</a>
+      </section>
+      <section class="card">
+        <h2>2. WCAG 2.2 Explorer</h2>
+        <p>Filterable WCAG 2.2 audit reference organized by Principle, Guideline, Level (A/AA/AAA), and Excel upload.</p>
+        <a class="btn" href="./wcag-explorer/index.html">Launch App</a>
+      </section>
+      <section class="card">
+        <h2>3. WCAG Mastery Assessment</h2>
+        <p>Dual-mode Study &amp; Timed Assessment workflow to test WCAG criterion mastery.</p>
+        <a class="btn" href="./wcag-quiz/index.html">Launch App</a>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
